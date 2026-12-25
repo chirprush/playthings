@@ -1,0 +1,53 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{libertine}
+\usepackage[fontsize=13pt]{fontsize}
+\usepackage{chirpstyle}
+
+\usepackage{fancyhdr}
+
+\usepackage{nameref}
+\makeatletter
+\newcommand*{\currentname}{\@currentlabelname}
+\makeatother
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{PAIR Prep: What Interests Me}}
+
+    \vspace{-0.3cm}
+
+    {\large \textit{Rushil Surti}}
+\end{center}
+
+\pagestyle{fancy}
+
+\fancyhead{}
+\fancyhead[L]{\textbf{PAIR Prep:} \currentname}
+\fancyhead[R]{Rushil Surti (\texttt{rsurti})}
+
+
+\section*{Intro}
+
+\input{intro.tex}
+
+\newpage
+
+\section*{GenAI for Lean}
+
+\input{lean.tex}
+
+\newpage
+
+\section*{LLMs on Non-Human Languages}
+
+\input{paperswelove.tex}
+
+\newpage
+
+\section*{Machine Learning Tackling Math Conjectures}
+
+\input{mathmachinelearning.tex}
+
+\end{document}

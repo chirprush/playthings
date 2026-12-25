@@ -1,0 +1,16 @@
+LLMs focus on natural language and human language, although there are several
+cons to doing so. Human language is imprecise and highly uncompressed. When
+using LLMs for something like programming, they aren't working with the syntax
+of the language itself, but via the list of tokens, which means there's an
+extra layer of indirection and it is entirely possible that they can make
+simple syntax errors.
+
+This begs the question: what if we selected a programming language as our base
+language and trained LLMs on AST (abstract syntax tree) of that language? This
+eliminates the possibility of syntax errors and allows for some potentially
+cool stuff to be done with the language.
+
+How would we communicate what we want to the LLM? One way to do this is through
+tests! There's this really cool talk I saw some years ago by Papers We Love
+that featured something exactly like this. (See the video here:
+\url{https://paperswelove.org/2017/video/will-byrd-most-beautiful-program/}).

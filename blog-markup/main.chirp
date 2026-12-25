@@ -1,0 +1,64 @@
+Since I'll be mostly writing natural text, the default should surely be that
+this is parsed correctly and placed into regular paragraphs (i.e. `<p>` tags).
+Note that parentheses, brackets, and most Unicode characters should work
+normally in text without being parsed as some special type of command. This
+limits the syntax of our language.
+
+Perhaps we can take some inspiration from Typst? Any expression/statement in
+Typst looks to be prefixed with the `#` character, which I suppose is sensible.
+
+I might also want to be able to add macros that work similar to C preprocessing
+for both text and Latex, so perhaps a symbol other than `#` would be appropriate.
+
+Another very important thing I just thought of would be that, in cases where
+we're making something more custom (like, say, a canvas element with graphics),
+we'll still need the ability to include raw HTML. We'll need some syntax for this.
+
+Another goal is to make the language completely whitespace insensitive.
+
+Let's try to look at the following syntax:
+
+@let title "Properties of \( \mathbf{F}_p (t) \)"
+
+@section "Introduction" {
+@include "intro.chirp"
+
+@section "Leadup" {
+    This is a subsection!
+}
+
+@image[width=20%] "assets/image.png"
+}
+
+@section "Some math" {
+Here is some math
+\[
+    \int_\Omega f(x) \, d \mu(x)
+.\]
+
+Here is some custom HTML formatting
+``
+<p id="asdfasdfasdf"></p>
+``
+
+Here is a code block
+```lean
+theorem propext (a : Prop) (b : Prop) : a = b \iff (a \iff b) :=
+  \langle  \rangle
+```
+
+@defn { Some definition lol }
+
+Bullet point list: the usual Markdown syntax for this actually seems hard to
+parse unless we strictly designate that the `-` characters have to appear at
+the start of a line (which seems undesirable if we want our parser to be
+whitespace insensitive/something similar in this vein). That being said,
+something like this also seems like too much friction for just a list
+
+
+}
+
+I feel like the `@command` syntax is very extensible and yet it's not very
+pleasant to use for everything. We could easily do something like @cite "CTM"
+or even @italic "hello hello", but I feel like these deserve their own syntax
+idk.

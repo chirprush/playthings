@@ -1,0 +1,96 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{Divisor Sum Translations}
+
+Define \( i_n : \N \to \R \) via the following: let \( i_n(d) \) be \( 1 \) if
+\( d \mid n \) and \( 0 \) otherwise. We want to approximate the vector \( 1_N
+: \N \to \R \) (defined via \( 1_N(d) = 1 \) if \( d \le N \) and \( 0 \)
+otherwise) via a linear combination of \( i_n \) where \( n \) is in some
+sparse set.
+
+\subsection*{A Naive Exact Solution}
+
+If we restrict ourselves to approximating \( 1_N \) with \( \{ i_1, \ldots, i_N
+\} \), square change-of-basis matrices will give us an exact solution. Let \(
+\mathcal{E} = \{ e_1, \ldots, e_N \} \) be the standard basis and \(
+\mathcal{D} = \{ i_1, \ldots, i_N \} \) the basis of (truncated) divisor
+vectors. If we place \( \mathcal{E} \) into a matrix, it is clear that we get
+the identity. If we place \( \mathcal{D} \) into a matrix, we get the matrix \(
+D \), where \( D_{mn} \) is \( 1 \) if \( m \mid n \) and \( 0 \) otherwise.
+
+From this, it's clear that the matrix \( [I]_{\mathcal{D} \mathcal{E}} \)
+that takes coordinate vectors in the standard basis to coordinate vectors in
+the divisor basis is given by \( D^{-1} \). Since there's a nice isomorphism
+between arithmetic functions and matrices of this form, it turns out that \(
+(D^{-1})_{mn} \) is given by \( \mu(n/m) \) if \( m \mid n \) and \( 0 \)
+otherwise, where \( \mu \) denotes the Mobius function. Thus, applying the
+vector \( 1_N \) to this matrix gives
+\[
+    (D^{-1} 1_N)_{k} = M (\lfloor N / k \rfloor)
+,\]
+where \( M \) is the Mertens function. Using the harmonic lemma, we only have
+to evaluate around \( 2\sqrt{N} \) applications of the Mertens function, but
+surely computing \( M(N) \) takes too long, so there isn't much speedup to be
+gained here. However, it can be useful for asymptotics. Going back to the
+original motivation for the question, we have via Cauchy-Schwarz that
+\begin{align*}
+    \sum_{n = 1}^{N} \varphi(n) &= \sum_{k = 1}^{N} k M(\lfloor N / k \rfloor) \\
+    &= \sum_{k = 1}^{N} \frac{1}{2} \left\lfloor \frac{N}{k} \right\rfloor \left( \left\lfloor \frac{N}{k} \right\rfloor + 1 \right) \mu(k) \\
+    &\le \frac{1}{2} \sqrt{\left( \sum_{k = 1}^{N} \left( \frac{N}{k} + 1 \right)^2 \right) \left( \sum_{k = 1}^{N} \left( \frac{N}{k} \right)^2 |\mu(k)| \right)} \\
+    &\le \frac{1}{2} \sqrt{\left( \sum_{k = 1}^{N} \left( \frac{2N}{k} \right)^2 \right) \left( \sum_{k = 1}^{N} \left( \frac{N}{k} \right)^2 \right)} \\
+    &\le \frac{\pi^2}{6} N^2
+.\end{align*}
+Checking with a computer, we get something that seems to be a bit under \(
+O(N^2) \), so this isn't that bad at all (it's also an effective bound)! Doing
+a bit more work, I think that the true answer is \( 3/\pi^2 N^2 \), which is indeed pretty close!
+% \[
+%     (D^{-1} 1_N)_{k} = \sum_{n = 1}^{\lfloor N / k \rfloor} \mu(kn) = \mu(k) \sum_{\substack{1 \le n \le \lfloor N / k \rfloor \\ \gcd(n, k) = 1}} \mu(n) =: M_k(N)
+% ,\]
+% and this is a bit reminiscient of the Merten's function.
+% 
+% With a bit of work, one can show that the number of \( 1 \le k \le N \) where
+% the above vanishes is on the order of \( cN + o(N) \), where \( c \) is
+% slightly larger than \( 1/2 \). Since evaluating these sums in the first place
+% to get the coefficients is quite hard, this isn't much of a speedup at all, but
+% it could be useful for asymptotics. In particular, going back to the original
+% motivation for the question, we have that
+% \begin{align*}
+%     \sum_{n = 1}^{N} \varphi(n) &= \sum_{k = 1}^{N} k M_k(N) \\
+%     &= \sum_{n = 1}^{N} \left( \sum_{d \mid n} d \right) \mu(n) \\
+%     &\le \sqrt{\left( \sum_{n = 1}^{N} \sigma_1(n)^2 \right) \left( \sum_{n = 1}^{N} |\mu(n)| \right)}
+% ,\end{align*}
+% where the last line follows from Cauchy-Schwarz. Note that the right sum is
+% precisely the number of square-free numbers less than \( N \), which is less
+% than \( 6/\pi^2 N + \sqrt{N} \). The left sum can be controlled (very loosely;
+% there's probably a better way to do this) via maximimizing \( \sigma_1(n) \)
+% over \( 1 \le n \le N \). We have that this maximum value is less than \( C N
+% \log{\log N} \), so the left sum is bounded by \( C^2 N^3 (\log{\log N})^2 \).
+% Thus, the original sum is \( O(N^2 \log{\log N}) \). Checking with a
+% computer, we get something that seems to be a bit under \( O(N^2) \). This
+% doesn't seem too bad, considering the very loose bound on the left sum! A bit
+% more in-depth analysis shows indeed that the left sum has leading term \( N^3
+% \) instead of \( N^3 (\log{\log N})^2 \).
+
+As a final remark, one should probably expect the Mobius function to come in
+here because it's precisely for changing divisor sums into normal sums.
+
+\subsection*{Singleton Improvements}
+
+Assuming it's not too terrible to calculate some individual numbers of \(
+\varphi(n) \), we can also add in the vectors \( \{ e_1, \ldots, e_N \} \) to
+our bag. Focusing on sparsity and accuracy, our objective becomes something
+like \( \ell_0 \)-optimization, which we can solve heuristically (since the
+true problem is NP-hard) with an Orthogonal Matching Pursuit solver. Honestly,
+I'm surprised at how hard it is to get a good approximation with a sparse
+representation. It seems that we need around \( \frac{7}{10} N \) non-zero coefficients
+to get an exact or even a close answer. This would be something interesting to prove.
+
+Wait obviously you need at least \( \frac{1}{2} N \) non-zero coefficients
+because of the upper \( N/2 \) factors. This is pretty cooked. It feels like
+there's some sort of generalizable complexity going on here though.
+
+\end{document}

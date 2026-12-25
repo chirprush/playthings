@@ -1,6 +1,7 @@
 youtube-history/Takeout
 youtube-history/watch-history.json
 **/__pycache__
+**/.venv
 **/*.class
 **/target
 
